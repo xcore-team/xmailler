@@ -1,5 +1,5 @@
 name: xmailler
-version: "1.0.0"
+version: "1.0.1"
 entry_class: main:EmailService
 description: >
   Extension XCore d'envoi d'email asynchrone via SMTP.

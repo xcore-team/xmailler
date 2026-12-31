@@ -19,6 +19,8 @@ class EmailConfig:
     timeout: int = 10
     max_retries: int = 3
     queue_size: int = 100
+    requeue_delay: int = 30  # secondes, doublé à chaque remise en file (plafond x16)
+    max_requeues: int = 6  # remises en file avant abandon journalisé
 
     @property
     def configured(self) -> bool:
@@ -58,6 +60,8 @@ class EmailConfig:
             timeout=_int("timeout", 10),
             max_retries=_int("max_retries", 3),
             queue_size=_int("queue_size", 100),
+            requeue_delay=_int("requeue_delay", 30),
+            max_requeues=_int("max_requeues", 6),
         )
 
 
@@ -73,6 +77,7 @@ class EmailMessage:
     attachments: list[dict] = field(default_factory=list)
     id: str = field(default_factory=lambda: str(time.time_ns()))
     attempts: int = 0
+    requeues: int = 0
     created_at: float = field(default_factory=time.time)
 
     @property

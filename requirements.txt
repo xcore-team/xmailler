@@ -1,2 +1,2 @@
-aiosmtplib>=3.0.0
-xcore @ git+https://github.com/traoreera/xcore.git
+# xcore fournit déjà fastapi, pydantic et pyyaml.
+aiosmtplib==6.0.0
